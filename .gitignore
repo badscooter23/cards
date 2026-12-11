@@ -1,0 +1,17 @@
+# Python and build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local environments and notebooks
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Local backup of pre-refactor files (not part of the library)
+.archive/
