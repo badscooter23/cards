@@ -94,13 +94,29 @@ Invalid column access or removing a card from an empty column raises
 `IndexError`. A deal that cannot be completed leaves both the board and
 deck unchanged.
 
-These are building blocks for games and simulations, not implementations
-of poker, blackjack, or a particular solitaire ruleset. Game-specific
-move legality, scoring, and win conditions belong in a separate layer.
+These three classes are game-agnostic building blocks. Game-specific move
+legality, scoring, and win conditions belong in a separate layer, such as
+the Klondike engine below.
+
+## Companion project: Solitaire
+
+The [Solitaire project](solitaire/README.md) is a separate Python package
+and distribution built on this library. It implements Klondike rules and a
+mouse-driven desktop game, without adding game-specific dependencies to
+`cards`.
+
+From the repository root, launch it directly:
+
+```sh
+python -m solitaire
+```
+
+See the [Solitaire README](solitaire/README.md) for installation, gameplay,
+and its independent game API.
 
 ## Development
 
-Run the standard-library unit tests from the repository root:
+Run the standard-library unit tests from the repository root (including the separate Solitaire project):
 
 ```sh
 python -m unittest discover -v

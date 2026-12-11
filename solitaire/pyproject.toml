@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "solitaire"
+version = "0.1.0"
+description = "Graphical Klondike solitaire built on the cards library"
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = ["cards>=0.1.0", "Pillow>=9.1"]
+
+[project.gui-scripts]
+solitaire = "solitaire.gui:main"
+
+[tool.setuptools]
+packages = ["solitaire"]
+package-dir = {solitaire = "."}
+
+[tool.setuptools.package-data]
+solitaire = ["assets/cards/*.png", "assets/cards/CREDITS.md"]
