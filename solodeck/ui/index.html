@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SoloDeck</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">♠</span><div><h1>SoloDeck</h1><p>A LITTLE TIME FOR YOURSELF</p></div></div>
+    <div class="controls">
+      <label class="control-label">Game <select id="game-select" aria-label="Choose game"></select></label>
+      <button id="new-game" class="primary">New Game</button>
+      <button id="undo">Undo</button>
+      <button id="rules">Rules</button>
+      <button id="statistics">Statistics</button>
+      <button id="appearance">Appearance</button>
+      <button id="exit">Exit</button>
+    </div>
+  </header>
+  <main class="play-area" id="play-area">
+    <div class="table" id="table" aria-label="Card table">
+      <div id="top-piles" class="pile-row"></div>
+      <div class="table-divider"><span id="game-title">Choose a game</span><span id="seed"></span></div>
+      <div id="tableau" class="pile-row tableau"></div>
+      <div id="win" class="win" aria-labelledby="win-title" hidden>
+        <span aria-hidden="true">♔</span>
+        <h2 id="win-title"></h2>
+        <p id="win-streak" class="win-streak" hidden></p>
+        <p id="win-milestone" class="win-milestone" hidden></p>
+        <p id="win-record" class="win-record" hidden></p>
+      </div>
+    </div>
+  </main>
+  <div id="confetti" aria-hidden="true"></div>
+  <footer class="bottom-bar"><span id="message" role="status">Loading your cards…</span><div class="counters"><span id="progress">0 / 52</span><span id="moves">0 moves</span><span id="elapsed">0:00</span></div></footer>
+  <section id="home" class="home" aria-labelledby="home-title" hidden>
+    <div class="home-panel">
+      <p class="eyebrow">♠ &nbsp; SOLODECK</p>
+      <h2 id="home-title"></h2>
+      <p id="home-detail"></p>
+      <p id="home-note" class="muted"></p>
+      <div class="game-actions">
+        <button class="primary" id="resume">Resume</button>
+        <button id="fresh">New Game</button>
+      </div>
+      <p id="home-error" role="alert"></p>
+    </div>
+  </section>
+  <dialog id="blocked-dialog" aria-labelledby="blocked-title" aria-describedby="blocked-detail">
+    <div class="dialog-title"><h2 id="blocked-title">No legal moves left in Yukon</h2></div>
+    <p id="blocked-detail"></p>
+    <div class="game-actions">
+      <button id="blocked-undo" class="primary">Undo</button>
+      <button id="blocked-new">New Game</button>
+      <button data-close="blocked-dialog">View Board</button>
+    </div>
+  </dialog>
+  <dialog id="exit-dialog" aria-labelledby="exit-title">
+    <div class="dialog-title"><h2 id="exit-title">Exit SoloDeck?</h2></div>
+    <p id="exit-detail"></p>
+    <p class="muted" id="exit-note"></p>
+    <div class="game-actions">
+      <button id="save-exit" class="primary" autofocus>Save &amp; Exit</button>
+      <button id="discard-exit">Exit Without Saving</button>
+      <button data-close="exit-dialog">Cancel</button>
+    </div>
+    <p id="exit-error" role="alert"></p>
+  </dialog>
+  <dialog id="rules-dialog">
+    <div class="dialog-title"><h2 id="rules-title"></h2><button data-close="rules-dialog" aria-label="Close rules">×</button></div>
+    <p id="rules-text"></p>
+  </dialog>
+  <dialog id="stats-dialog">
+    <div class="dialog-title"><div><p class="eyebrow">THE LONG GAME</p><h2>Your statistics</h2></div><button data-close="stats-dialog" aria-label="Close statistics">×</button></div>
+    <p class="muted">Win rate is based on finished attempts. New Game abandons a game in progress. Saving pauses it.</p>
+    <div id="stats-content" class="stats-grid"></div>
+  </dialog>
+  <dialog id="appearance-dialog">
+    <div class="dialog-title"><div><p class="eyebrow">MAKE IT YOURS</p><h2>Appearance</h2></div><button data-close="appearance-dialog" aria-label="Close appearance">×</button></div>
+    <label class="setting">Card size <select id="card-size"><option value="compact">Compact</option><option value="standard" selected>Standard</option><option value="large">Large</option></select></label>
+    <label class="setting">Custom faces <input id="face-files" type="file" accept="image/png,image/jpeg,image/webp" multiple></label>
+    <p class="muted">Select any number of face images, named As.png, 10h.jpg, Qd.png, etc. Missing cards use the classic deck.</p>
+    <label class="setting">Custom back <input id="back-file" type="file" accept="image/png,image/jpeg,image/webp"></label>
+    <button id="reset-art">Restore classic artwork</button>
+  </dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

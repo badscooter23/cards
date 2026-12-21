@@ -4,6 +4,17 @@ A lightweight, dependency-free Python library for standard playing cards,
 decks, and column-based tableaus. It started as a 2019 Jupyter notebook
 experiment and is now a reusable, game-agnostic toolkit.
 
+## SoloDeck and portable card core
+
+[**SoloDeck**](solodeck/README.md) has nine ways to play across six games.
+The native Tk window and web app use the same Rust engine, including
+undo, seeded deals, game rules and per-mode statistics. See the
+[development roadmap](solodeck/ROADMAP.md) for the rules and tests.
+
+The [cards-core](cards-core/README.md) crate provides portable card,
+deck, column and overlapping board operations. The original Python
+Klondike API remains available.
+
 ## Install
 
 Requires Python 3.8 or later. From this repository:
@@ -63,6 +74,8 @@ raise `TypeError`.
 | --- | --- |
 | `Deck()` | Create an ordered standard 52-card deck, without jokers. |
 | `Deck(iterable)` | Create a custom deck, permitting repeats and empty decks. |
+| `Deck.from_suits("sh", copies=4)` | Four packs of spades and hearts, 104 cards total. |
+| `deck.same_cards(other)` | Compare the frequency of each card, ignoring order. |
 | `deck.shuffle(rng=None)` | Shuffle in place, optionally using a seeded `random.Random` instance. |
 | `deck.peek()` | Return the top card without removing it. |
 | `deck.draw()` | Remove and return the top card. |
@@ -100,15 +113,15 @@ the Klondike engine below.
 
 ## Companion project: Solitaire
 
-The [Solitaire project](solitaire/README.md) is a separate Python package
-and distribution built on this library. It implements Klondike rules and a
-mouse-driven desktop game, without adding game-specific dependencies to
-`cards`.
-
-From the repository root, launch it directly:
+The [desktop game](solitaire/README.md) offers Klondike, FreeCell, Yukon,
+TriPeaks, Pyramid and Spider. It runs in
+its own Tk window. From this checkout with Python, Tkinter, Pillow and
+Rust/Cargo installed, use either command below.
 
 ```sh
 python -m solitaire
+python -m solitaire --game freecell
+python -m solitaire --game spider-2
 ```
 
 See the [Solitaire README](solitaire/README.md) for installation, gameplay,

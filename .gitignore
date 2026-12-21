@@ -15,3 +15,10 @@ venv/
 
 # Local backup of pre-refactor files (not part of the library)
 .archive/
+
+# Rust/desktop frontend build artifacts
+target/
+node_modules/
+solodeck/ui/assets/
+solodeck/.preview-data/
+solodeck/src-tauri/gen/

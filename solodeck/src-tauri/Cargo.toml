@@ -1,0 +1,13 @@
+[package]
+name = "solodeck"
+version = "0.1.0"
+description = "SoloDeck desktop application"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde_json = "1"
+solodeck-bridge = { path = "../../solodeck-bridge" }

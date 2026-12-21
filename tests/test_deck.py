@@ -68,3 +68,16 @@ class DeckTests(unittest.TestCase):
             with self.subTest(count=count), self.assertRaises(TypeError):
                 deck.deal(count)
         self.assertEqual(deck.cards, before)
+
+
+class CompositionTests(unittest.TestCase):
+    def test_suit_copies_and_card_frequencies(self):
+        self.assertEqual(Deck.from_suits("shdc").cards, Deck().cards)
+        for suits, copies in [("s", 8), ("sh", 4), ("shdc", 2)]:
+            deck = Deck.from_suits(suits, copies)
+            self.assertEqual(len(deck), 104)
+            self.assertEqual(deck.cards.count(Card("A", "s")), copies)
+            self.assertTrue(deck.same_cards(Deck(reversed(deck.cards))))
+            self.assertFalse(deck.same_cards(Deck([deck.cards[1], *deck.cards[1:]])))
+        with self.assertRaises(ValueError):
+            Deck.from_suits("s", -1)

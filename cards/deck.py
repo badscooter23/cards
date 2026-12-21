@@ -1,6 +1,7 @@
 """Deck construction, shuffling, and dealing."""
 
 import random
+from collections import Counter
 from typing import Iterable, Iterator, List, Optional, Tuple
 
 from .card import Card
@@ -34,6 +35,17 @@ class Deck:
         )
         if not all(isinstance(card, Card) for card in self._cards):
             raise TypeError("a deck can contain only Card instances")
+
+    @classmethod
+    def from_suits(cls, suits: Iterable, copies: int = 1) -> "Deck":
+        """Repeat an ordered sequence of full suits, from two through ace."""
+        _validate_count(copies, "copies")
+        pack = [Card(rank, suit) for suit in suits for rank in range(2, 15)]
+        return cls(pack * copies)
+
+    def same_cards(self, other: "Deck") -> bool:
+        """Compare the number of copies of every card, ignoring order."""
+        return Counter(self._cards) == Counter(other.cards)
 
     @property
     def cards(self) -> Tuple[Card, ...]:

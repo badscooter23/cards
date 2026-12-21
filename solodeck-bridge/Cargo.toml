@@ -1,0 +1,11 @@
+[package]
+name = "solodeck-bridge"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+description = "Host-independent JSON API for the SoloDeck frontend"
+
+[dependencies]
+cards-core = { path = "../cards-core" }
+solodeck-engine = { path = "../solodeck-engine" }
+serde_json = "1"

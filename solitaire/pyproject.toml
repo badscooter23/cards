@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "solitaire"
 version = "0.1.0"
-description = "Graphical Klondike solitaire built on the cards library"
+description = "SoloDeck desktop solitaire with Klondike and FreeCell"
 readme = "README.md"
 requires-python = ">=3.8"
 dependencies = ["cards>=0.1.0", "Pillow>=9.1"]
